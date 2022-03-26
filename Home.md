@@ -1,3 +1,3 @@
 Compare OpenApiClientGen with other client gen tools.
 
-[NSwag with PetShop.yaml](NSwagWithPetShop)
+[Compare with NSwag through Pet.yaml](Compare-with-NSwag-through-Pet.yaml)
