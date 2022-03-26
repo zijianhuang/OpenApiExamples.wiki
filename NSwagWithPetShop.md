@@ -214,7 +214,7 @@ Anyway, in .NET, Microsoft.NETCore.App includes them all.
 
 ## Angular TypeScript
 
-1. NSWag supports data models to classes, interfaces or both, while OACG supports only interfaces.
+1. NSWag supports data models to classes, interfaces or both, while OACG supports only interfaces. And when Namespace is selected, the generated codes do not export the namespace, so you have to manually modify the generated codes to export the namespace.
 1. OCAG describes data constraints in doc comments.
 
 Apart from these, the data models codes generated look pretty similar.
