@@ -2,6 +2,9 @@ Differences:
 
 ## C#
 
+* [Codes by NSwag](https://github.com/zijianhuang/OpenApiExamples/blob/master/NSwag/PetShopCs/PetshopClient.cs)
+* [Codes by OpenApiClientGen](https://github.com/zijianhuang/OpenApiExamples/blob/master/OpenApiClientGen/PetShopCSharp/PetAuto.cs)
+
 1. Nswag generates all classes as partial, while OACG generates only client API container classes as partial. Reason: I would like the integrity of client models reflecting the service models published, so you won't mistakenly send a payload with extra properties which some services would hate; and for client API container, occasionally you may find a need to introduce a few more helper functions.
 1. NSwag codes include directives of pragma to disable some CA rules, while OACG codes won't include such. Reason: It is a good practice to put the client API codes generated in a dedicated CSProj, and you simply don't apply CA to this project.
 1. NSwag writes client API container classes first then models, while OACG puts models first. Reason: This is probably the default behavior of .NET CodeDOM, since svcutil.exe and XSD.exe have the same behaviors.
@@ -213,6 +216,9 @@ Anyway, in .NET, Microsoft.NETCore.App includes them all.
 
 
 ## Angular TypeScript
+
+[Codes by NSwag](https://github.com/zijianhuang/OpenApiExamples/blob/master/NSwag/PetShopNg/PetshopClient.ts)
+[Codes by OpenApiClientGen](https://github.com/zijianhuang/OpenApiExamples/blob/master/OpenApiClientGen/PetShopNG/ClientApiAuto.ts)
 
 1. NSWag supports data models to classes, interfaces or both, while OACG supports only interfaces. And when Namespace is selected, the generated codes do not export the namespace, so you have to manually modify the generated codes to export the namespace.
 1. OCAG describes data constraints in doc comments.
