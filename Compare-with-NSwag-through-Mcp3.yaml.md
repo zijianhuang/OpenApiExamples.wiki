@@ -188,7 +188,7 @@ NSwag:
         }
 ```
 
-For some reasons, NSwag could not give the POST body a proper type, but `object`. 
+For some reasons, NSwag could not give the POST body a proper type, but `object`.  However, with the same codegen settings, NSwag reads AirOne.yaml and EclipseOne.yaml well and generate proper POST body type in the function prototype.
 
 OACG:
 ```c#
