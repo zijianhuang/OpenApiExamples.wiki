@@ -1,17 +1,7 @@
 This is an extension to [Compare with NSwag through Pet.yaml](Compare-with-NSwag-through-Pet.yaml).
 Medicare Online Web Service is one of the Web services operated by Services Australia of Australian Government. It provides a set of YAML files for software vendors to interact with the Web service.
 
-
-## C#
-
-* [Codes by NSwag](https://github.com/zijianhuang/OpenApiExamples/blob/master/NSwag/McpCs/NswagClient.cs)
-* [Codes by OpenApiclientGen](https://github.com/zijianhuang/OpenApiExamples/blob/master/OpenApiClientGen/McpCS/McpAuto.cs)
-
-
-
-### HTTP Request Headers
-
-YAML:
+YAML for Specialist DVA Claim:
 ```yaml
   /mcp/dvaclaim/specialist/v1:
     post:
@@ -44,6 +34,15 @@ YAML:
 ...
 ...
 ```
+
+## C#
+
+* [Codes by NSwag](https://github.com/zijianhuang/OpenApiExamples/blob/master/NSwag/McpCs/NswagClient.cs)
+* [Codes by OpenApiclientGen](https://github.com/zijianhuang/OpenApiExamples/blob/master/OpenApiClientGen/McpCS/McpAuto.cs)
+
+
+
+### HTTP Request Headers
 
 NSwag:
 ```c#
