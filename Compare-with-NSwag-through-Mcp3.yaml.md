@@ -191,45 +191,45 @@ NSwag:
 
 OACG:
 ```c#
-		/// <summary>
-		/// This is the request
-		/// McpDvaClaimSpecialist mcp/dvaclaim/specialist/v1
-		/// </summary>
-		/// <returns>successful operation</returns>
-		public async Task<DVAClaimResponseType> DvaClaimSpecialistAsync(DVAClaimRequestType requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
-		{
-			var requestUri = "mcp/dvaclaim/specialist/v1";
-			using (var httpRequestMessage = new HttpRequestMessage(HttpMethod.Post, requestUri))
-			{
-			using (var requestWriter = new System.IO.StringWriter())
-			{
-			var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
-			requestSerializer.Serialize(requestWriter, requestBody);
-			var content = new StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-			httpRequestMessage.Content = content;
-			if (handleHeaders != null)
-			{
-				handleHeaders(httpRequestMessage.Headers);
-			}
+/// <summary>
+/// This is the request
+/// McpDvaClaimSpecialist mcp/dvaclaim/specialist/v1
+/// </summary>
+/// <returns>successful operation</returns>
+public async Task<DVAClaimResponseType> DvaClaimSpecialistAsync(DVAClaimRequestType requestBody, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+{
+	var requestUri = "mcp/dvaclaim/specialist/v1";
+	using (var httpRequestMessage = new HttpRequestMessage(HttpMethod.Post, requestUri))
+	{
+	using (var requestWriter = new System.IO.StringWriter())
+	{
+	var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+	requestSerializer.Serialize(requestWriter, requestBody);
+	var content = new StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+	httpRequestMessage.Content = content;
+	if (handleHeaders != null)
+	{
+		handleHeaders(httpRequestMessage.Headers);
+	}
 
-			var responseMessage = await client.SendAsync(httpRequestMessage);
-			try
-			{
-				responseMessage.EnsureSuccessStatusCodeEx();
-				var stream = await responseMessage.Content.ReadAsStreamAsync();
-				using (JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(stream)))
-				{
-				var serializer = JsonSerializer.Create(jsonSerializerSettings);
-				return serializer.Deserialize<DVAClaimResponseType>(jsonReader);
-				}
-			}
-			finally
-			{
-				responseMessage.Dispose();
-			}
-			}
-			}
+	var responseMessage = await client.SendAsync(httpRequestMessage);
+	try
+	{
+		responseMessage.EnsureSuccessStatusCodeEx();
+		var stream = await responseMessage.Content.ReadAsStreamAsync();
+		using (JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(stream)))
+		{
+		var serializer = JsonSerializer.Create(jsonSerializerSettings);
+		return serializer.Deserialize<DVAClaimResponseType>(jsonReader);
 		}
+	}
+	finally
+	{
+		responseMessage.Dispose();
+	}
+	}
+	}
+}
 ```
 
 For some reasons, NSwag could not give the POST body a proper type, but `object`. The YAML had defined that each API function should have some special request headers for authorization and other purposes. NSwag simply put these into the function prototypes. As you can imagine, the client application codes will have to repeat these headers in each call. There should be some more orthodox ways:
