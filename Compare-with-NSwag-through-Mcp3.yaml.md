@@ -270,3 +270,102 @@ var r = await api.DvaClaimSpecialistAsync(requestBody,
 ```
 
 `McpDelegatingHandler` handles PRODA authorization and basic Medicare Online request headers handling. And the callback function handles specific headers of the API function. And obviously it is easy to put the implementation of this callback to a reusable helper function, if you need to call this API function in multiple places of your application.
+
+## Angular TypeScript
+
+* [Codes by NSwag](https://github.com/zijianhuang/OpenApiExamples/blob/master/NSwag/McpNg/McpClient.ts)
+* [Codes by OpenApiClientGen](https://github.com/zijianhuang/OpenApiExamples/blob/master/OpenApiClientGen/McpNG/ClientApiAuto.ts)
+
+NSwag:
+```js
+    /**
+     * This is the request
+     * @param body (optional) 
+     * @param authorization JWT header for authorization
+     * @param dhs_auditId DHS Audit ID
+     * @param dhs_subjectId DHS Subject ID
+     * @param dhs_messageId DHS Message ID
+     * @param dhs_auditIdType DHS Audit Type
+     * @param dhs_correlationId DHS Correlation ID
+     * @param dhs_productId DHS Product ID
+     * @param dhs_subjectIdType DHS Subject ID Type
+     * @return successful operation
+     */
+    mcpDvaClaimSpecialist(body: any | undefined, authorization: string, dhs_auditId: string, dhs_subjectId: string, dhs_messageId: string, dhs_auditIdType: string, dhs_correlationId: string, dhs_productId: string, dhs_subjectIdType: string): Observable<DVAClaimResponseType> {
+        let url_ = this.baseUrl + "/mcp/dvaclaim/specialist/v1";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Authorization": authorization !== undefined && authorization !== null ? "" + authorization : "",
+                "dhs-auditId": dhs_auditId !== undefined && dhs_auditId !== null ? "" + dhs_auditId : "",
+                "dhs-subjectId": dhs_subjectId !== undefined && dhs_subjectId !== null ? "" + dhs_subjectId : "",
+                "dhs-messageId": dhs_messageId !== undefined && dhs_messageId !== null ? "" + dhs_messageId : "",
+                "dhs-auditIdType": dhs_auditIdType !== undefined && dhs_auditIdType !== null ? "" + dhs_auditIdType : "",
+                "dhs-correlationId": dhs_correlationId !== undefined && dhs_correlationId !== null ? "" + dhs_correlationId : "",
+                "dhs-productId": dhs_productId !== undefined && dhs_productId !== null ? "" + dhs_productId : "",
+                "dhs-subjectIdType": dhs_subjectIdType !== undefined && dhs_subjectIdType !== null ? "" + dhs_subjectIdType : "",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processMcpDvaClaimSpecialist(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processMcpDvaClaimSpecialist(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<DVAClaimResponseType>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<DVAClaimResponseType>;
+        }));
+    }
+
+    protected processMcpDvaClaimSpecialist(response: HttpResponseBase): Observable<DVAClaimResponseType> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as DVAClaimResponseType;
+            return _observableOf(result200);
+            }));
+        } else if (status === 400) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result400: any = null;
+            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as ServiceMessagesType;
+            return throwException("server cannot or will not process the request", status, _responseText, _headers, result400);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+```
+
+
+OACG:
+```js
+/**
+ * This is the request
+ * Post mcp/dvaclaim/specialist/v1
+ * @return {DVAClaimResponseType} successful operation
+ */
+McpDvaClaimSpecialist1Eigw(requestBody: DVAClaimRequestType, headersHandler?: () => HttpHeaders): Observable<DVAClaimResponseType> {
+	return this.http.post<DVAClaimResponseType>(this.baseUri + 'mcp/dvaclaim/specialist/v1', JSON.stringify(requestBody), { headers: headersHandler ? headersHandler().append('Content-Type', 'application/json;charset=UTF-8') : new HttpHeaders({ 'Content-Type': 'application/json;charset=UTF-8' }) });
+}
+```
