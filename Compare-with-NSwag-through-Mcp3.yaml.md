@@ -189,6 +189,8 @@ NSwag:
         }
 ```
 
+For some reasons, NSwag could not give the POST body a proper type, but `object`. 
+
 OACG:
 ```c#
 /// <summary>
@@ -232,7 +234,7 @@ public async Task<DVAClaimResponseType> DvaClaimSpecialistAsync(DVAClaimRequestT
 }
 ```
 
-For some reasons, NSwag could not give the POST body a proper type, but `object`. The YAML had defined that each API function should have some special request headers for authorization and other purposes. NSwag simply put these into the function prototypes. As you can imagine, the client application codes will have to repeat these headers in each call. There should be some more orthodox ways:
+The YAML had defined that each API function should have some special request headers for authorization and other purposes. NSwag simply put these into the function prototypes. As you can imagine, the client application codes will have to repeat these headers in each call. There should be some more orthodox ways:
 
 * For authorization, typically you would use HTTP interception. And .NET HttpClient, Angular Http service and JQuery Ajax, etc. provide built-in support for HTTP interception.
 * For handling request headers if the Open API definition defines some, you may include "HandleHttpRequestHeaders": true in CodeGen.json when generating client API codes, and this will put a callback function at the end of the parameter list of the client API functions.
@@ -357,6 +359,7 @@ NSwag:
     }
 ```
 
+For some reasons, NSwag could not give the POST body a proper type, but `any`. 
 
 OACG:
 ```js
