@@ -221,7 +221,7 @@ On the other hand, Nswag generates codes handling certain HTTP status codes, acc
         '404':
           description: Pet not found
 ```
-This is unnecessary, and may be actually a design defect. The definition actually declares the behaviors of the service with messages in English. If you are the service vendor and would generate the service codes according to this YAML, then it is appropriate to read such definition and generate codes throwing respective HTTP error statuses. Otherwise, you may be in trouble if the service is multilingual, while the OpenApi definitions define error messages in English. For example, OpenApi definitions from eBay API define only messages in English while eBay is multilingual.
+This is unnecessary, and is actually a design defect. The definition declares the behaviors of the service with messages in English. If you are the service vendor and would generate the service codes according to this YAML, then it is appropriate to read such definition and generate codes throwing respective HTTP error statuses. Otherwise, you may be in trouble if the service is multilingual, while the OpenApi definitions define error messages in English. For example, OpenApi definitions from eBay API define messages only in English while eBay is multilingual. Also, the service vendor may likely alter the error message a little bit without releasing a new OpenApi definition file, then your client application could lose out the changes. Even if the vendor does release a new definition file, there's could be a period before you can update your client app, and in the period your app loses out the changes. In short, those unnecessary codes yield no benefit and may bring a lot potential troubles.
 
 ### Dependencies
 
